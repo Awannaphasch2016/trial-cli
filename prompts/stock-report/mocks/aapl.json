@@ -1,0 +1,41 @@
+{
+  "risk_metrics": {
+    "UNCERTAINTY": 55,
+    "UNCERTAINTY_SCORE_PERCENTILE": 60
+  },
+  "volatility_indicators": {
+    "ATR_PCT": 3.8
+  },
+  "volume_indicators": {
+    "VOLUME_RATIO": 0.7,
+    "VWAP_PCT": -2.3
+  },
+  "momentum_indicators": {
+    "RSI": 42,
+    "MACD": -0.28
+  },
+  "trend_indicators": {
+    "TREND_SCORE": 48
+  },
+  "fundamentals": {
+    "PE_RATIO": 28.2,
+    "EPS": 6.11,
+    "MARKET_CAP": "2800000000000",
+    "REVENUE_GROWTH": 2.1,
+    "PROFIT_MARGIN": 25.8
+  },
+  "comparative": {
+    "SECTOR_RETURN": 5.5,
+    "RELATIVE_PERFORMANCE": 0.85
+  },
+  "percentiles": {
+    "UNCERTAINTY_SCORE_PERCENTILE": 60,
+    "ATR_PERCENTILE": 55
+  },
+  "news": [
+    "การแข่งขันในตลาด AI เพิ่มขึ้น ทำให้นักลงทุนกังวลเกี่ยวกับการเติบโต",
+    "ยอดขาย iPhone ในจีนลดลง 8% เมื่อเทียบกับปีก่อน"
+  ],
+  "context_notes": "หุ้นอยู่ในช่วงปรับฐานหลังจากข่าวการแข่งขัน"
+}
+

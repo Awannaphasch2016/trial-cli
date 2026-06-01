@@ -1,0 +1,27 @@
+# email-llm evaluator — Hormozi cold email principles via LLM. Paradigm-A.
+
+name: email-llm
+description: Score cold email copy against Alex Hormozi's principles via LLM
+when_to_use: Single-artifact email copy scoring with deliverability prediction
+input: stdin
+
+args:
+  - name: model
+    default: openai/gpt-4o-mini
+
+house_defaults: true
+langfuse_trace: true
+
+providers:
+  - openrouter:{{model}}
+
+prompts:
+  - file://prompts/email-llm/build-prompt.mjs
+
+tests:
+  - vars:
+      content: '{{stdin}}'
+    assert:
+      - type: javascript
+        value: file://prompts/ad-copy-llm/aida-rubric-assertion.js
+        metric: hormozi_rubric

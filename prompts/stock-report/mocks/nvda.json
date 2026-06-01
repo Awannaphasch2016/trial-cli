@@ -1,0 +1,41 @@
+{
+  "risk_metrics": {
+    "UNCERTAINTY": 30,
+    "UNCERTAINTY_SCORE_PERCENTILE": 20
+  },
+  "volatility_indicators": {
+    "ATR_PCT": 6.2
+  },
+  "volume_indicators": {
+    "VOLUME_RATIO": 2.5,
+    "VWAP_PCT": 5.8
+  },
+  "momentum_indicators": {
+    "RSI": 72,
+    "MACD": 1.25
+  },
+  "trend_indicators": {
+    "TREND_SCORE": 85
+  },
+  "fundamentals": {
+    "PE_RATIO": 65.3,
+    "EPS": 4.89,
+    "MARKET_CAP": "1800000000000",
+    "REVENUE_GROWTH": 28.5,
+    "PROFIT_MARGIN": 35.2
+  },
+  "comparative": {
+    "SECTOR_RETURN": 12.3,
+    "RELATIVE_PERFORMANCE": 1.45
+  },
+  "percentiles": {
+    "UNCERTAINTY_SCORE_PERCENTILE": 20,
+    "ATR_PERCENTILE": 85
+  },
+  "news": [
+    "ความต้องการ GPU สำหรับ AI เพิ่มขึ้นอย่างต่อเนื่อง",
+    "บริษัทประกาศหุ้นส่วนใหม่กับบริษัท Cloud Computing หลายราย"
+  ],
+  "context_notes": "หุ้นอยู่ในช่วงขาขึ้นที่แข็งแกร่ง แต่มีความผันผวนสูง"
+}
+

@@ -1,0 +1,34 @@
+# ad-copy-llm evaluator — paradigm-A.
+# LLM returns rich JSON via custom JS assertion which packs results into componentResults;
+# the trial-cli envelope translator unpacks them to top-level fields.
+
+name: ad-copy-llm
+description: Score ad copy against AIDA/PAS/4Cs frameworks via LLM
+when_to_use: Single-artifact ad copy quality scoring with principle-by-principle breakdown
+input: stdin
+
+args:
+  - name: platform
+    default: facebook
+    description: 'Target platform (facebook | google | instagram | linkedin)'
+  - name: model
+    default: openai/gpt-4o-mini
+    description: OpenRouter model identifier
+
+house_defaults: true
+langfuse_trace: true
+
+providers:
+  - openrouter:{{model}}
+
+prompts:
+  - file://prompts/ad-copy-llm/build-prompt.mjs
+
+tests:
+  - vars:
+      content: '{{stdin}}'
+      platform: '{{platform}}'
+    assert:
+      - type: javascript
+        value: file://prompts/ad-copy-llm/aida-rubric-assertion.js
+        metric: aida_rubric

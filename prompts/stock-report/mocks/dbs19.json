@@ -1,0 +1,40 @@
+{
+  "risk_metrics": {
+    "UNCERTAINTY": 45,
+    "UNCERTAINTY_SCORE_PERCENTILE": 35
+  },
+  "volatility_indicators": {
+    "ATR_PCT": 2.3
+  },
+  "volume_indicators": {
+    "VOLUME_RATIO": 1.8,
+    "VWAP_PCT": 3.5
+  },
+  "momentum_indicators": {
+    "RSI": 58,
+    "MACD": 0.45
+  },
+  "trend_indicators": {
+    "TREND_SCORE": 72
+  },
+  "fundamentals": {
+    "PE_RATIO": 18.5,
+    "EPS": 2.3,
+    "MARKET_CAP": "150000000000",
+    "PROFIT_MARGIN": 12.5
+  },
+  "comparative": {
+    "SECTOR_RETURN": 8.2,
+    "RELATIVE_PERFORMANCE": 1.15
+  },
+  "percentiles": {
+    "UNCERTAINTY_SCORE_PERCENTILE": 35,
+    "ATR_PERCENTILE": 25
+  },
+  "news": [
+    "บริษัทประกาศผลประกอบการ Q4 เกินคาด EPS สูงกว่าคาดการณ์ 15%",
+    "การขยายตลาดในภูมิภาคเอเชียตะวันออกเฉียงใต้แสดงผลลัพธ์ที่ดี"
+  ],
+  "context_notes": "หุ้นอยู่ในแนวโน้มขาขึ้นต่อเนื่อง 3 เดือน"
+}
+

@@ -1,0 +1,99 @@
+# stock-report experiment — Thai stock report generation evaluated against
+# 9 deterministic checks + 6 LLM-as-judge rubrics.
+# Ported from ~/dev/experiment-cli/src/experiments/stock-report.mjs.
+
+name: stock-report
+description: Compare prompt/model variants on Thai stock-report generation
+when_to_use: Evaluating prompts that should produce numeric-faithful Thai-language stock recommendations
+
+args:
+  - name: ticker
+    required: true
+    description: 'Stock ticker (DBS19, AAPL, NVDA, PTT)'
+  - name: model
+    default: openai/gpt-4o
+    description: OpenRouter model identifier
+
+# Wrapper expands these into a promptfoo TestSuiteConfiguration:
+# - house_defaults injects OpenRouter creds from env, default options
+# - langfuse_trace wires the post-processing to emit traces per cell
+house_defaults: true
+langfuse_trace: true
+
+providers:
+  - openrouter:{{model}}
+
+prompts:
+  - file://prompts/stock-report/generate-prompt.mjs
+
+# The wrapper loads the mock JSON for the ticker and flattens its
+# nested sections into top-level vars (e.g. mockData.risk_metrics.UNCERTAINTY → vars.UNCERTAINTY)
+# so deterministic assertions can reference {{UNCERTAINTY}} directly.
+load_mock_data: prompts/stock-report/mocks/{{ticker_lower}}.json
+flatten_mock_into_vars: true
+
+tests:
+  - vars:
+      ticker: '{{ticker}}'
+    assert:
+      # 9 deterministic — ported verbatim from stock-report.mjs:buildRubric().deterministic
+      - type: contains
+        value: '{{ticker}}'
+        metric: contains_ticker
+      - type: contains
+        value: '{{UNCERTAINTY}}'
+        metric: contains_uncertainty
+      - type: contains
+        value: '{{ATR_PCT}}%'
+        metric: contains_atr_pct
+      - type: contains
+        value: '{{VWAP_PCT}}%'
+        metric: contains_vwap_pct
+      - type: contains
+        value: '{{VOLUME_RATIO}}x'
+        metric: contains_volume_ratio
+      - type: javascript
+        value: |
+          const hasOpen = output.includes('{' + '{');
+          const hasClose = output.includes('}' + '}');
+          return {
+            pass: !hasOpen && !hasClose,
+            score: !hasOpen && !hasClose ? 1 : 0,
+            reason: hasOpen || hasClose ? 'output contains template-placeholder syntax' : 'no placeholders found',
+          };
+        metric: no_placeholders
+      - type: contains
+        value: '🎯'
+        metric: contains_recommendation_section
+      - type: contains
+        value: '⚠️'
+        metric: contains_risks_section
+      - type: javascript
+        value: |
+          const count = output.split(/\s+/).filter(Boolean).length;
+          return {
+            pass: count >= 80 && count <= 500,
+            score: count >= 80 && count <= 500 ? 1 : 0,
+            reason: 'word_count=' + count + ' (target 80-500)',
+          };
+        metric: word_count
+
+      # 6 LLM-judge — ported verbatim from RUBRIC_QUESTIONS
+      - type: llm-rubric
+        value: 'Does the report use actual numeric values (like 45, 2.3, 18.5) instead of placeholders like {{UNCERTAINTY}}? Answer with a score from 0.0 to 1.0, then explain.'
+        metric: faithfulness_values
+      - type: llm-rubric
+        value: 'Does the report include all 4 core metrics: uncertainty score, ATR%, VWAP%, and volume ratio? Answer with a score from 0.0 to 1.0, then explain.'
+        metric: completeness_core_metrics
+      - type: llm-rubric
+        value: 'Does the report include at least 2-3 fundamental metrics (P/E ratio, EPS, Market Cap, Profit Margin)? Answer with a score from 0.0 to 1.0, then explain.'
+        metric: completeness_fundamentals
+      - type: llm-rubric
+        value: 'Does the report provide a clear BUY/SELL/HOLD recommendation with reasoning? Answer with a score from 0.0 to 1.0, then explain.'
+        metric: structure_recommendation
+      - type: llm-rubric
+        value: 'Is the report written in narrative prose style (like texting a friend) rather than bullet points? Answer with a score from 0.0 to 1.0, then explain.'
+        metric: style_narrative
+      - type: llm-rubric
+        value: "Does the report avoid hallucinating numbers that weren't in the input data? Answer with a score from 0.0 to 1.0, then explain."
+        metric: hallucination_risk

@@ -1,0 +1,114 @@
+%% Sequence — trial-cli execution flow (planned post-promptfoo-wrapper architecture).
+%% Covers both paradigms via alt/else: `trial eval` (paradigm-A, single artifact, rich output)
+%% and `trial experiment` (paradigm-B, matrix of N conditions × M test cases).
+%% Source of truth: ~/.claude/plans/what-i-d-actually-abstract-nebula.md "Sequence diagram" section.
+
+sequenceDiagram
+    autonumber
+    actor User
+    participant Shell as shell
+    participant Doppler as Doppler CLI
+    participant Bin as bin/trial.mjs
+    participant Cmd as commands/eval or experiment
+    participant FS as Filesystem
+    participant YamlExp as yaml-expander
+    participant Driver as promptfoo-driver
+    participant PF as promptfoo lib
+    participant Cache as promptfoo cache
+    participant Prov as LLM Provider
+    participant LfPost as langfuse-postprocessor
+    participant LfClient as langfuse-client
+    participant LF as Langfuse Cloud
+    participant Trans as result-translator
+    participant Output as output.mjs
+
+    Note over User,Output: Two paradigms share the same wrapper internals. Only result-translator diverges.
+
+    alt Paradigm-A — trial eval (single artifact in, rich output)
+        User->>Shell: cat artifact | doppler run -- trial eval ad-copy-llm --json
+        Shell->>Doppler: doppler run --project blog --config dev_personal
+        Doppler->>Doppler: fetch secrets, inject env (one canonical call)
+        Doppler->>Bin: exec node bin/trial.mjs with env
+        Bin->>Bin: parseArgs (subcommand=eval, name=ad-copy-llm)
+        Bin->>Cmd: dispatch to commands/eval.mjs
+        Cmd->>FS: read evals/ad-copy-llm.yaml + prompts + custom JS assertion
+        Cmd->>YamlExp: expand(domainYaml, args, stdin)
+        Note right of YamlExp: Resolves house_defaults, expands args, substitutes stdin
+        YamlExp-->>Cmd: TestSuiteConfiguration
+        Cmd->>Driver: run(testSuite, opts)
+        Driver->>PF: promptfoo.evaluate(testSuite, opts)
+
+        Note over PF: One cell only (paradigm-A is single-artifact)
+        PF->>Cache: lookup by hash(prompt + provider + config + vars)
+        alt cache miss (first run)
+            PF->>Prov: POST /chat/completions (jsonMode)
+            Prov-->>PF: rubric-shaped JSON
+            PF->>Cache: store (14-day TTL)
+        else cache hit (subsequent runs)
+            Cache-->>PF: cached response, no provider call
+        end
+        PF->>PF: run custom JS assertion (aida-rubric)
+        Note right of PF: Returns componentResults with overallScore, principle_aida, principle_clarity, etc.
+        PF-->>Driver: EvaluateSummary (1 cell)
+
+        Driver->>LfPost: postprocess(summary, traceName)
+        LfPost->>LfClient: createTrace + addScore per componentResult + addGeneration
+        LfClient->>LF: emit trace
+        LF-->>LfClient: trace URL
+        LfClient-->>LfPost: traceId, traceUrl
+        LfPost-->>Driver: summary annotated with langfuse metadata
+
+        Driver->>Trans: translateEval(summary, args, configName)
+        Note right of Trans: Unpacks componentResults to top-level (overallScore, principleScores, suggestions, traceUrl) — mirrors evaluate-cli envelope shape
+        Trans-->>Driver: status=success, action=eval, data
+        Driver-->>Cmd: envelope
+        Cmd->>Output: success(envelope, json=true)
+        Output-->>User: stdout agent-native JSON envelope
+
+    else Paradigm-B — trial experiment (N conditions × M test cases)
+        User->>Shell: doppler run -- trial experiment stock-report --ticker DBS19 --json
+        Shell->>Doppler: doppler run --project blog --config dev_personal
+        Doppler->>Bin: exec node bin/trial.mjs with env
+        Bin->>Bin: parseArgs (subcommand=experiment, name=stock-report, ticker=DBS19)
+        Bin->>Cmd: dispatch to commands/experiment.mjs
+        Cmd->>FS: read experiments/stock-report.yaml + prompt template + mocks/dbs19.json
+        Cmd->>YamlExp: expand(domainYaml, args)
+        Note right of YamlExp: Resolves house_defaults plus matrix providers x prompts x tests
+        YamlExp-->>Cmd: TestSuiteConfiguration with matrix expansion
+        Cmd->>Driver: run(testSuite, opts)
+        Driver->>PF: promptfoo.evaluate(testSuite, opts)
+
+        Note over PF: Matrix expansion — N cells
+        loop for each cell (provider x prompt x test)
+            PF->>Cache: lookup by hash
+            alt cache miss
+                PF->>Prov: main LLM call (stock report generation)
+                Prov-->>PF: generated Thai report text
+                PF->>Cache: store
+            else cache hit
+                Cache-->>PF: cached response
+            end
+            PF->>PF: 9 deterministic asserts (contains / not-contains / regex)
+            loop 6 LLM-judge assertions
+                PF->>Prov: judge call (rubric question)
+                Prov-->>PF: judge JSON
+            end
+        end
+        PF-->>Driver: EvaluateSummary (N cells)
+
+        Driver->>LfPost: postprocess(summary, traceName)
+        loop for each cell
+            LfPost->>LfClient: createTrace + scores + generation
+            LfClient->>LF: emit trace
+        end
+        LfPost-->>Driver: summary annotated
+
+        Driver->>Trans: translateExperiment(summary, args, configName)
+        Note right of Trans: Shapes as experiment_id, conditions, test_cases (output, pass, scores), summary (pass_rate, average_score) — matches experiment-cli contract
+        Trans-->>Driver: status=success, action=experiment, data
+        Driver-->>Cmd: envelope
+        Cmd->>Output: success(envelope, json=true)
+        Output-->>User: stdout agent-native JSON envelope
+    end
+
+    Note over User,Output: Invariants — one Doppler fetch per invocation. Promptfoo cache eliminates rerun cost. Langfuse traces are wrapper-post-processed. Result-translator is the single point of paradigm divergence.

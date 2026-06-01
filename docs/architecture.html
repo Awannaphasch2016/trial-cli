@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>trial-cli — runtime execution flow</title>
+  <style>
+    :root { --bg:#0b0d10; --fg:#e7e9ec; --fg-dim:#98a0aa; --accent:#7ee7c7; --border:#232830; --mono:ui-monospace,Menlo,monospace; }
+    @media (prefers-color-scheme: light) { :root { --bg:#fbfbf9; --fg:#15181d; --fg-dim:#4a525c; --accent:#1c8a6a; --border:#e6e6e2; } }
+    body { background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif; max-width:1200px; margin:0 auto; padding:2rem 1.5rem; line-height:1.55; }
+    h1, h2 { font-family:var(--mono); font-weight:600; }
+    h1 { font-size:1.75rem; margin:0 0 0.5rem 0; }
+    h2 { font-size:1.25rem; margin:2rem 0 0.75rem 0; }
+    .role { font-family:var(--mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:0.5rem; }
+    .tagline { color:var(--fg-dim); max-width:720px; }
+    .panel { background:var(--bg); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:4px; padding:1rem 1.25rem; margin:1rem 0; }
+    .panel strong { color:var(--accent); }
+    .diagram-svg { background:#fafafa; border:1px solid var(--border); border-radius:6px; padding:1.25rem; margin:1rem 0; overflow-x:auto; }
+    .diagram-svg object { display:block; width:100%; max-width:100%; height:auto; min-height:1200px; margin:0 auto; }
+    .note { font-family:var(--mono); font-size:0.78rem; color:var(--fg-dim); }
+    code { font-family:var(--mono); background:#14181d; padding:0.1em 0.35em; border-radius:3px; font-size:0.9em; }
+    @media (prefers-color-scheme: light) { code { background:#fff; border:1px solid var(--border); } }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="role">trial-cli runtime architecture</div>
+  <h1>Execution flow — eval and experiment</h1>
+  <p class="tagline">
+    Sequence diagram showing how a <code>trial eval</code> or <code>trial experiment</code> invocation
+    flows from agent → shell → Doppler → wrapper internals → promptfoo → providers → Langfuse →
+    agent-native JSON envelope. Source of truth: <code>~/.claude/plans/what-i-d-actually-abstract-nebula.md</code>.
+  </p>
+
+  <div class="panel">
+    <strong>Two paradigms, one wrapper.</strong> The <code>alt</code>/<code>else</code> block branches
+    on the subcommand. Paradigm-A (<code>trial eval</code>) reads stdin and produces a rich
+    rubric-shaped result. Paradigm-B (<code>trial experiment</code>) expands a matrix of conditions ×
+    test cases. Both share the same Doppler / promptfoo / Langfuse-postprocessor / output internals —
+    only <code>result-translator</code> diverges.
+  </div>
+
+  <h2>Sequence diagram</h2>
+  <div class="diagram-svg">
+    <object type="image/svg+xml" data="diagrams/rendered/seq_trial_cli_execution.svg" aria-label="Sequence diagram of trial-cli runtime execution flow with alt/else branching for eval and experiment subcommands"></object>
+  </div>
+  <p class="note">
+    source: <a href="diagrams/seq_trial_cli_execution.mmd">docs/diagrams/seq_trial_cli_execution.mmd</a>
+    · regenerate via <code>python3 ~/dev/code-review/scripts/render-mermaid.py docs/diagrams/seq_trial_cli_execution.mmd</code>
+  </p>
+
+  <div class="panel">
+    <strong>Four invariants visible in the diagram.</strong>
+    <ol>
+      <li>One Doppler fetch per invocation — env-first via <code>trial-lib/doppler-loader</code>; no nested <code>execSync('doppler ...')</code>.</li>
+      <li>Promptfoo cache eliminates rerun cost. Second invocations with the same inputs are free.</li>
+      <li>Langfuse traces are wrapper-post-processed. Promptfoo emits no traces of its own.</li>
+      <li><code>result-translator</code> is the single point of paradigm divergence. Everything else is shared.</li>
+    </ol>
+  </div>
+
+  <h2>Live verification (May 2026 build)</h2>
+  <p>The structure above was verified end-to-end:</p>
+  <ul>
+    <li><strong>Phase 0:</strong> 4/4 smoke tests green — mixed-provider matrix, JS-assertion <code>componentResults</code> preservation, Langfuse post-processing fidelity, <code>file://</code> literal-path semantics.</li>
+    <li><strong>Phase 1:</strong> <code>experiment stock-report --ticker DBS19</code> ran end-to-end; 9 deterministic + 6 LLM-judge checks; Langfuse trace landed; schema is a clean superset of <code>~/dev/eval/eval-results.json</code>.</li>
+    <li><strong>Phase 2:</strong> <code>eval ad-copy-llm --platform google</code> ported paradigm-A; score 85 vs golden 80 (within ±5), grade B+ vs B (within one tier).</li>
+    <li><strong>Phase 3:</strong> <code>blog-llm</code> and <code>email-llm</code> ported with the same paradigm-A pattern. Goldens captured at <code>examples/golden-*.json</code>.</li>
+  </ul>
+
+  <p class="note">
+    Rule-based <code>blog</code> and <code>ad-copy</code> evaluators intentionally stay in
+    <code>~/dev/evaluate-cli</code> — they don't call an LLM and porting their 800 LoC of pure scoring
+    algorithms to JS assertions adds no architectural value. <code>trial-cli</code> and
+    <code>evaluate-cli</code> coexist; agents pick based on which evaluator they need.
+  </p>
+</body>
+</html>

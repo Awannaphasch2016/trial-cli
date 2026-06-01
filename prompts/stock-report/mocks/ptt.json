@@ -1,0 +1,41 @@
+{
+  "risk_metrics": {
+    "UNCERTAINTY": 50,
+    "UNCERTAINTY_SCORE_PERCENTILE": 50
+  },
+  "volatility_indicators": {
+    "ATR_PCT": 4.1
+  },
+  "volume_indicators": {
+    "VOLUME_RATIO": 1.2,
+    "VWAP_PCT": 0.8
+  },
+  "momentum_indicators": {
+    "RSI": 52,
+    "MACD": 0.12
+  },
+  "trend_indicators": {
+    "TREND_SCORE": 55
+  },
+  "fundamentals": {
+    "PE_RATIO": 12.8,
+    "EPS": 8.5,
+    "MARKET_CAP": "850000000000",
+    "REVENUE_GROWTH": 5.2,
+    "PROFIT_MARGIN": 8.3
+  },
+  "comparative": {
+    "SECTOR_RETURN": 6.1,
+    "RELATIVE_PERFORMANCE": 0.95
+  },
+  "percentiles": {
+    "UNCERTAINTY_SCORE_PERCENTILE": 50,
+    "ATR_PERCENTILE": 50
+  },
+  "news": [
+    "ราคาน้ำมันดิบในตลาดโลกมีแนวโน้มคงที่",
+    "การลงทุนในพลังงานหมุนเวียนเพิ่มขึ้น"
+  ],
+  "context_notes": "หุ้นอยู่ในช่วง sideways ราคาเคลื่อนไหวในกรอบแคบ"
+}
+

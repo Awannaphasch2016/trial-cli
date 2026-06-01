@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "action": "eval",
+  "data": {
+    "overallScore": 82,
+    "principleScores": {
+      "value_first": 8,
+      "personalization": 7,
+      "clarity_simplicity": 6,
+      "offer_quality": 7,
+      "psychology": 8,
+      "deliverability": 8
+    },
+    "interpretation": {
+      "grade": "B+"
+    },
+    "suggestions": [
+      "Simplify the question about customer drop-off to enhance clarity.",
+      "Reframe the case study offer to emphasize urgency or exclusivity.",
+      "Add a specific example of how onboarding optimization has benefited a similar company to strengthen the offer."
+    ],
+    "framework": null,
+    "traceUrl": "https://cloud.langfuse.com/trace/1d22eea4-1758-4ae8-9d25-4c787d76e6a3",
+    "raw_response": "{\n  \"overallScore\": 82,\n  \"interpretation\": { \"grade\": \"B+\", \"message\": \"The email effectively demonstrates value and personalization, but could improve clarity and offer quality.\" },\n  \"principles\": {\n    \"value_first\": { \"score\": 8, \"analysis\": \"The email opens with a compliment and immediately presents a clear benefit of reducing churn, which is relevant to the recipient's growth.\" },\n    \"personalization\": { \"score\": 7, \"analysis\": \"The mention of the company's growth and a specific press release shows research, but could include more personalized insights about their onboarding process.\" },\n    \"clarity_simplicity\": { \"score\": 6, \"analysis\": \"While the language is mostly clear, the sentence structure could be simplified for better readability, especially the question about drop-off.\" },\n    \"offer_quality\": { \"score\": 7, \"analysis\": \"The case study offer is relevant and valuable, but could be framed more compellingly to make it feel irresistible.\" },\n    \"psychology\": { \"score\": 8, \"analysis\": \"The email uses social proof effectively with the case study, and the P.S. adds a no-pressure element that encourages engagement.\" },\n    \"deliverability\": { \"score\": 8, \"analysis\": \"The subject line is neutral and unlikely to trigger spam filters, and the email structure is clean with no excessive links or images.\" }\n  },\n  \"suggestions\": [\n    \"Simplify the question about customer drop-off to enhance clarity.\",\n    \"Reframe the case study offer to emphasize urgency or exclusivity.\",\n    \"Add a specific example of how onboarding optimization has benefited a similar company to strengthen the offer.\"\n  ]\n}",
+    "pass": true
+  }
+}

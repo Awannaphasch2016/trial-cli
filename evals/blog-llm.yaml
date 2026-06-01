@@ -1,0 +1,27 @@
+# blog-llm evaluator — Zinsser writing principles via LLM. Paradigm-A.
+
+name: blog-llm
+description: Score blog/article content against Zinsser's 6 writing principles via LLM
+when_to_use: Single-artifact content quality scoring
+input: stdin
+
+args:
+  - name: model
+    default: openai/gpt-4o-mini
+
+house_defaults: true
+langfuse_trace: true
+
+providers:
+  - openrouter:{{model}}
+
+prompts:
+  - file://prompts/blog-llm/build-prompt.mjs
+
+tests:
+  - vars:
+      content: '{{stdin}}'
+    assert:
+      - type: javascript
+        value: file://prompts/ad-copy-llm/aida-rubric-assertion.js
+        metric: zinsser_rubric

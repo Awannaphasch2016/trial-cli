@@ -1,0 +1,30 @@
+{
+  "status": "success",
+  "action": "eval",
+  "data": {
+    "overallScore": 85,
+    "principleScores": {
+      "framework_compliance": 8,
+      "headline_strength": 9,
+      "value_proposition_clarity": 8,
+      "emotional_triggers": 7,
+      "cta_effectiveness": 8,
+      "platform_optimization": 8
+    },
+    "interpretation": {
+      "grade": "B+"
+    },
+    "suggestions": [
+      "Enhance emotional engagement by incorporating aspirational language about achieving a better life with the system.",
+      "Make the CTA more urgent by adding a time-sensitive element, such as 'Download within the next hour to secure your discount!'",
+      "Consider using ad extensions to highlight additional benefits or testimonials to increase credibility and engagement."
+    ],
+    "framework": {
+      "detected": "Hybrid",
+      "confidence": 85
+    },
+    "traceUrl": "https://cloud.langfuse.com/trace/2f9f58a2-86ba-46dc-8370-be8107c2814a",
+    "raw_response": "{\n  \"overallScore\": 85,\n  \"interpretation\": { \"grade\": \"B+\", \"message\": \"The ad copy effectively captures attention and presents a clear value proposition, but could enhance emotional engagement and CTA clarity.\" },\n  \"framework\": { \"detected\": \"Hybrid\", \"confidence\": 85 },\n  \"principles\": {\n    \"framework_compliance\": { \"score\": 8, \"analysis\": \"The ad follows a hybrid of AIDA and PAS. It captures attention with a strong headline, identifies the problem of low energy, agitates by highlighting struggles, and presents a solution with the Morning Energy System.\" },\n    \"headline_strength\": { \"score\": 9, \"analysis\": \"The headline is compelling and addresses a common pain point. It effectively uses urgency and a direct approach to grab attention.\" },\n    \"value_proposition_clarity\": { \"score\": 8, \"analysis\": \"The value proposition is clear, showcasing the transformation from tired to productive. The mention of 10,000+ successful entrepreneurs adds credibility.\" },\n    \"emotional_triggers\": { \"score\": 7, \"analysis\": \"There is a sense of urgency with the limited-time offer, but the emotional appeal could be stronger by incorporating more aspirational language.\" },\n    \"cta_effectiveness\": { \"score\": 8, \"analysis\": \"The CTA is clear and action-oriented, but could benefit from more urgency or an incentive to encourage immediate action.\" },\n    \"platform_optimization\": { \"score\": 8, \"analysis\": \"The ad is well-structured for Google Ads, with a clear message and relevant keywords. However, it could include ad extensions for additional information.\" }\n  },\n  \"suggestions\": [\n    \"Enhance emotional engagement by incorporating aspirational language about achieving a better life with the system.\",\n    \"Make the CTA more urgent by adding a time-sensitive element, such as 'Download within the next hour to secure your discount!'\",\n    \"Consider using ad extensions to highlight additional benefits or testimonials to increase credibility and engagement.\"\n  ]\n}",
+    "pass": true
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+.promptfoo/
+smoke-tests/_debug-*.mjs
+/tmp-*

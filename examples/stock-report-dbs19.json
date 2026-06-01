@@ -1,0 +1,149 @@
+{
+  "status": "success",
+  "action": "experiment",
+  "data": {
+    "experiment_id": "stock-report_20260601074415",
+    "experiment_name": "stock-report",
+    "timestamp": "2026-06-01T07:44:15.672Z",
+    "git": {
+      "commit": "unknown",
+      "branch": "unknown",
+      "message": "unknown"
+    },
+    "model": "openrouter:openai/gpt-4o",
+    "prompt_template": "file:///home/anak/dev/trial-cli/prompts/stock-report/generate-prompt.mjs",
+    "conditions": [
+      {
+        "label": "openrouter:openai/gpt-4o",
+        "model": "openrouter:openai/gpt-4o"
+      }
+    ],
+    "test_cases": [
+      {
+        "ticker": "DBS19",
+        "output": "📖 **เรื่องราวของหุ้นตัวนี้**\nDBS19 กำลังเคลื่อนที่ในตลาดที่มีความไม่แน่นอน 45/100 ซึ่งอยู่ในเปอร์เซ็นไทล์ 35% แสดงถึงความมั่นคงในทิศทางของนักลงทุน ความผันผวนต่ำที่ 2.3% บ่งบอกถึงการเคลื่อนไหวของราคาที่มั่นคง ในขณะที่ราคาหุ้นอยู่ 3.5% เหนือ VWAP แสดงถึงแรงซื้อที่แข็งแกร่ง ปริมาณการซื้อขายที่ 1.8x ของค่าเฉลี่ยบ่งบอกถึงความสนใจที่เพิ่มขึ้นจากนักลงทุน\n\n💡 **สิ่งที่คุณต้องรู้**\nในด้านพื้นฐาน DBS19 มี P/E Ratio ที่ 18.5 ซึ่งถือว่าอยู่ในระดับที่สมเหตุสมผลเมื่อพิจารณาจาก Market Cap ที่ 150,000,000,000 บาท และ EPS ที่ 2.3 ซึ่งแสดงถึงศักยภาพในการสร้างรายได้ที่ดี นอกจากนี้ Profit Margin ที่ 12.5% ยังบ่งบอกถึงการจัดการต้นทุนที่มีประสิทธิภาพ ข่าวดีล่าสุดที่บริษัทประกาศผลประกอบการ Q4 เกินคาด โดย EPS สูงกว่าคาดการณ์ถึง 15% [1] ช่วยเสริมให้แนวโน้มยังคงเป็นบวก\n\nในด้านเทคนิค RSI ที่ 58 อยู่ในกรอบปกติ แสดงว่ายังคงมีโมเมนตัมขาขึ้น MACD ที่ 0.45 ซึ่งสูงกว่า Signal Line แนะนำว่าเป็นช่วงเวลาที่เหมาะสำหรับการซื้อ\n\n🎯 **ควรทำอะไรตอนนี้?**\n**HOLD หรือพิจารณาซื้อเพิ่ม** - ด้วยความไม่แน่นอนที่ 45/100 และความผันผวนที่ต่ำเพียง 2.3% แสดงถึงความมั่นใจของตลาด แรงซื้อที่ 3.5% เหนือ VWAP บวกกับพื้นฐานที่แข็งแกร่งทำให้หุ้นนี้ยังมีโอกาสขึ้นต่อ\n\n⚠️ **ระวังอะไร?**\nควรระวังหากความไม่แน่นอนพุ่งเกิน 70/100 หรือ ATR เพิ่มขึ้นจาก 2.3% มาก อาจเป็นสัญญาณตลาดลังเล นอกจากนี้ หากแรงซื้อลดลงหรือปริมาณการซื้อขายหดตัวต่ำกว่า 1.8x อาจต้องพิจารณาแนวทางการลงทุนใหม่",
+        "pass": false,
+        "scores": {
+          "deterministic": [
+            {
+              "name": "contains_ticker",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "contains_uncertainty",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "contains_atr_pct",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "contains_vwap_pct",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "contains_volume_ratio",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "no_placeholders",
+              "pass": true,
+              "score": 1,
+              "description": "no placeholders found"
+            },
+            {
+              "name": "contains_recommendation_section",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "contains_risks_section",
+              "pass": true,
+              "score": 1,
+              "description": "Assertion passed"
+            },
+            {
+              "name": "word_count",
+              "pass": true,
+              "score": 1,
+              "description": "word_count=96 (target 80-500)"
+            }
+          ],
+          "rubric": [
+            {
+              "name": "faithfulness_values",
+              "pass": true,
+              "score": 1,
+              "threshold": 0,
+              "description": "The report consistently uses concrete numeric values (e.g., uncertainty 45/100, volatility 2.3%, 3.5% above VWAP, volume 1.8x, P/E 18.5, market cap 150,000,000,000, EPS 2.3, margin 12.5%, RSI 58, MACD 0.45, EPS surprise +15%) and contains no placeholders."
+            },
+            {
+              "name": "completeness_core_metrics",
+              "pass": true,
+              "score": 1,
+              "threshold": 0,
+              "description": "Yes. The report includes all four metrics: uncertainty score at 45/100, ATR at 2.3% (also referenced again in the caution section), VWAP spread at 3.5% above VWAP, and a volume ratio of 1.8x average."
+            },
+            {
+              "name": "completeness_fundamentals",
+              "pass": true,
+              "score": 1,
+              "threshold": 0,
+              "description": "The report includes multiple fundamental metrics: P/E Ratio (18.5), EPS (2.3), Market Cap (150,000,000,000), and Profit Margin (12.5%), satisfying the requirement for at least 2–3 metrics."
+            },
+            {
+              "name": "structure_recommendation",
+              "pass": true,
+              "score": 1,
+              "threshold": 0,
+              "description": "Yes. It explicitly recommends \"HOLD หรือพิจารณาซื้อเพิ่ม\" and supports this with reasoning: low uncertainty (45/100), low volatility (2.3%), price 3.5% above VWAP indicating strong buying, increased volume (1.8x), and solid fundamentals (P/E 18.5, EPS, profit margin, and positive earnings surprise). It also provides risk conditions to monitor."
+            },
+            {
+              "name": "style_narrative",
+              "pass": true,
+              "score": 0.8,
+              "threshold": 0,
+              "description": "The content is written in full sentences and paragraphs under section headers, with no bullet lists. While the tone is more formal and structured than a casual text to a friend, it remains narrative prose rather than bullet points."
+            },
+            {
+              "name": "hallucination_risk",
+              "pass": false,
+              "score": 0,
+              "threshold": 0,
+              "description": "The report introduces many specific numeric figures (e.g., uncertainty 45/100 and percentile 35%, volatility 2.3%, price 3.5% above VWAP, volume 1.8x, P/E 18.5, market cap 150B THB, EPS 2.3, profit margin 12.5%, RSI 58, MACD 0.45, EPS beat by 15%) and even a threshold (uncertainty > 70/100) plus references ATR without prior data, all without any input dataset provided. The citation [1] is also unspecified. Therefore it does not avoid hallucinating numbers beyond the given input."
+            }
+          ]
+        },
+        "langfuse": {
+          "traceId": "a5509f27-749b-48a3-9178-afb66b2a67c1",
+          "traceUrl": "https://cloud.langfuse.com/trace/a5509f27-749b-48a3-9178-afb66b2a67c1"
+        },
+        "metadata": {
+          "model": "openrouter:openai/gpt-4o",
+          "latencyMs": 7,
+          "tokenUsage": {
+            "cached": 2509,
+            "total": 2509
+          }
+        }
+      }
+    ],
+    "summary": {
+      "all_passed": false,
+      "pass_rate": 0,
+      "average_score": 0.7999999999999999,
+      "total_tests": 1
+    }
+  }
+}
