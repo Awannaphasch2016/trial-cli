@@ -76,3 +76,4 @@ Sequence diagram: `docs/architecture.html` (serve via `python3 -m http.server` f
 ## Backstory
 
 See `~/.claude/plans/what-i-d-actually-abstract-nebula.md` for the migration plan and `~/dev/code-review/docs/eval-evaluate-cli-migration.html` for the visual history (the prior migration that built experiment-cli + trial-lib + slimmed evaluate-cli, which this plan replaces with promptfoo underneath).
+
