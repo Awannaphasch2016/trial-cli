@@ -1,6 +1,6 @@
 # trial-cli
 
-Agent-native wrapper around [promptfoo](https://promptfoo.dev) for evaluations and experiments. Joins the agent-native CLI family (preferences, scenario-cli, patterns, pw, evaluate-cli).
+Agent-native wrapper around [promptfoo](https://promptfoo.dev) for evaluations and experiments. Joins the agent-native CLI family (preferences, scenario-cli, patterns, pw, evaluate-cli, evaluate-cli).
 
 ## Install
 
