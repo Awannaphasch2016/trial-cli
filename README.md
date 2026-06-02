@@ -77,10 +77,6 @@ Sequence diagram: `docs/architecture.html` (serve via `python3 -m http.server` f
 
 See `~/.claude/plans/what-i-d-actually-abstract-nebula.md` for the migration plan and `~/dev/code-review/docs/eval-evaluate-cli-migration.html` for the visual history (the prior migration that built experiment-cli + trial-lib + slimmed evaluate-cli, which this plan replaces with promptfoo underneath).
 
-## Stale duplicate paragraph (intentionally bad for the demo)
-
-trial-cli wraps promptfoo and joins the agent-native CLI family — see above. This sentence repeats what the intro already says, which a code reviewer should flag.
-
 ## Another paragraph (incremental change for the re-review test)
 
 Adding this line so Pullfrog has fresh content to incrementally review.
