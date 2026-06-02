@@ -80,3 +80,7 @@ See `~/.claude/plans/what-i-d-actually-abstract-nebula.md` for the migration pla
 ## Stale duplicate paragraph (intentionally bad for the demo)
 
 trial-cli wraps promptfoo and joins the agent-native CLI family — see above. This sentence repeats what the intro already says, which a code reviewer should flag.
+
+## Another paragraph (incremental change for the re-review test)
+
+Adding this line so Pullfrog has fresh content to incrementally review.
